@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Radio Impacto Musical | En Vivo</title>
+    <!-- Preconexión y resolución DNS para inicio instantáneo del streaming -->
+    <link rel="preconnect" href="https://sp002.servidoresph.com" crossorigin>
+    <link rel="dns-prefetch" href="https://sp002.servidoresph.com">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Poppins e Inter -->
@@ -324,8 +327,8 @@
 
     <!-- ==================== BARRA FIJA INFERIOR (REPRODUCTOR MINIMALISTA) ==================== -->
     <div class="fixed bottom-0 inset-x-0 z-40 bg-gradient-to-r from-purple-700 via-pink-600 to-orange-500 text-white shadow-[0_-4px_20px_rgba(0,0,0,0.18)] border-t border-white/20">
-        <!-- Audio directo SIN crossorigin y SIN parámetros extra -->
-        <audio id="radioStream" preload="none" src="https://sp002.servidoresph.com/8048/stream"></audio>
+        <!-- Audio con preload="auto" para precargar conexión HTTPS y búfer inicial, SIN crossorigin ni parámetros extra -->
+        <audio id="radioStream" preload="auto" src="https://sp002.servidoresph.com/8048/stream"></audio>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
             <!-- Izquierda: Play/Pause + Estado/Ecualizador + Nombre de la estación -->
@@ -351,7 +354,7 @@
                             Reintentar
                         </button>
                         <a id="directStreamLink" href="https://sp002.servidoresph.com/8048/stream" target="_blank" rel="noopener noreferrer" class="hidden text-[10px] font-semibold underline text-white/95 hover:text-yellow-200">
-                            Abrir stream directo
+                            Abrir audio directo
                         </a>
                     </div>
                     <p id="playerStatusText" class="font-display font-semibold text-sm sm:text-base truncate">
@@ -388,6 +391,7 @@
         const volumeSlider = document.getElementById('volumeSlider');
 
         let isPlaying = false;
+        let hasError = false;
         let lastVolume = 0.85;
         audio.volume = lastVolume;
 
@@ -406,6 +410,7 @@
                 playerStatusText.textContent = 'Radio Impacto Musical';
             } else if (state === 'playing') {
                 isPlaying = true;
+                hasError = false;
                 barPlayIcon.className = 'fa-solid fa-pause text-lg';
                 heroPlayIcon.className = 'fa-solid fa-pause text-lg';
                 heroPlayText.textContent = 'Pausar Radio';
@@ -416,6 +421,7 @@
                 playerStatusText.textContent = 'Radio Impacto Musical — En Vivo';
             } else if (state === 'error') {
                 isPlaying = false;
+                hasError = true;
                 barPlayIcon.className = 'fa-solid fa-play text-lg ml-0.5';
                 heroPlayIcon.className = 'fa-solid fa-play text-lg';
                 heroPlayText.textContent = 'Reproducir Radio';
@@ -441,8 +447,16 @@
 
         function togglePlay() {
             if (audio.paused) {
-                setPlayerUI('connecting');
-                // Llamada directa a audio.play() dentro del evento click del usuario
+                // Solo mostrar "Conectando..." si el audio aún no tiene datos listos (readyState < 3)
+                if (audio.readyState < 3 || hasError) {
+                    setPlayerUI('connecting');
+                }
+                // Solo llamar a audio.load() si hubo un error previo
+                if (hasError) {
+                    hasError = false;
+                    audio.load();
+                }
+                // Llamada directa a audio.play() al instante dentro del evento click
                 const playPromise = audio.play();
                 if (playPromise !== undefined) {
                     playPromise.catch(err => {
@@ -457,6 +471,7 @@
         }
 
         function retryStream() {
+            hasError = false;
             setPlayerUI('connecting');
             audio.load();
             const playPromise = audio.play();
@@ -470,7 +485,7 @@
 
         audio.addEventListener('playing', () => setPlayerUI('playing'));
         audio.addEventListener('waiting', () => {
-            if (!audio.paused) setPlayerUI('connecting');
+            if (!audio.paused && audio.readyState < 3) setPlayerUI('connecting');
         });
         audio.addEventListener('error', () => setPlayerUI('error'));
 
