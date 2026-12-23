@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Radio Impacto Musical | En Vivo</title>
-    <!-- Preconexión y resolución DNS para inicio instantáneo del streaming -->
+    <!-- Preconexión y resolución DNS para acelerar el inicio del streaming -->
     <link rel="preconnect" href="https://sp002.servidoresph.com" crossorigin>
     <link rel="dns-prefetch" href="https://sp002.servidoresph.com">
     <!-- Tailwind CSS -->
@@ -15,7 +15,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+
     <script>
         tailwind.config = {
             theme: {
@@ -141,7 +141,6 @@
 
     <!-- ==================== SECCIÓN HERO / INICIO ==================== -->
     <section id="inicio" class="hero-gradient text-white relative overflow-hidden">
-        <!-- Decoración luminosa -->
         <div class="absolute top-0 left-0 w-72 h-72 bg-white/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
         <div class="absolute bottom-0 right-0 w-96 h-96 bg-yellow-300/20 rounded-full blur-3xl translate-x-1/3 translate-y-1/3"></div>
 
@@ -149,7 +148,7 @@
             <div class="flex flex-col md:flex-row items-center justify-between gap-10">
                 <div class="max-w-2xl text-center md:text-left">
                     <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur-sm text-xs font-bold tracking-wider uppercase mb-5 shadow-sm">
-                        <i class="fa-solid fa-bolt text-yellow-300"></i> Transmisión 24/7 en HD
+                        <i class="fa-solid fa-bolt text-yellow-300"></i> Transmisión Continua en Alta Calidad
                     </span>
                     <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-tight mb-5">
                         Siente la mejor música en <span class="text-yellow-300">Impacto Musical</span>
@@ -227,7 +226,7 @@
             </div>
 
             <!-- Tarjetas de Ciudades -->
-            <div id="weatherGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-5"></div>
+            <div id="weatherGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
         </div>
     </section>
 
@@ -253,13 +252,13 @@
                     <div id="selectedSignIcon" class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-3xl shadow-inner">♈</div>
                     <div>
                         <h3 id="selectedSignName" class="font-display font-extrabold text-2xl sm:text-3xl">Aries</h3>
-                        <p id="selectedSignDate" class="text-white/85 text-sm font-medium">21 mar - 19 abr</p>
+                        <p id="selectedSignDate" class="text-white/85 text-sm font-medium">Inicio de primavera astral</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-3">
                     <div class="bg-white/20 backdrop-blur-sm rounded-2xl px-4 py-2 text-center">
-                        <span class="block text-[11px] uppercase tracking-wider text-white/80">N° Suerte</span>
-                        <span id="selectedSignNumber" class="font-display font-bold text-xl">7</span>
+                        <span class="block text-[11px] uppercase tracking-wider text-white/80">Clave del día</span>
+                        <span id="selectedSignNumber" class="font-display font-bold text-base">Siete</span>
                     </div>
                     <div class="bg-white/20 backdrop-blur-sm rounded-2xl px-4 py-2 text-center">
                         <span class="block text-[11px] uppercase tracking-wider text-white/80">Color</span>
@@ -267,7 +266,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <div class="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div class="bg-pink-50/70 rounded-2xl p-5 border border-pink-100">
                     <div class="flex items-center gap-2 text-pink-600 font-display font-bold mb-2">
@@ -295,7 +294,7 @@
     <footer class="bg-slate-900 text-slate-400 py-10 text-center">
         <div class="max-w-7xl mx-auto px-4">
             <p class="font-display font-bold text-white text-lg mb-1">Radio Impacto Musical</p>
-            <p class="text-sm">© 2026 Impacto Musical Chile. Todos los derechos reservados.</p>
+            <p class="text-sm">Impacto Musical Chile. Todos los derechos reservados.</p>
         </div>
     </footer>
 
@@ -327,11 +326,11 @@
 
     <!-- ==================== BARRA FIJA INFERIOR (REPRODUCTOR MINIMALISTA) ==================== -->
     <div class="fixed bottom-0 inset-x-0 z-40 bg-gradient-to-r from-purple-700 via-pink-600 to-orange-500 text-white shadow-[0_-4px_20px_rgba(0,0,0,0.18)] border-t border-white/20">
-        <!-- Audio con preload="auto" para precargar conexión HTTPS y búfer inicial, SIN crossorigin ni parámetros extra -->
-        <audio id="radioStream" preload="auto" src="https://sp002.servidoresph.com/8048/stream"></audio>
+        <!-- Audio con preload="auto" muted playsinline SIN crossorigin -->
+        <audio id="radioStream" preload="auto" muted playsinline src="https://sp002.servidoresph.com/8048/stream"></audio>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-            <!-- Izquierda: Play/Pause + Estado/Ecualizador + Nombre de la estación -->
+            <!-- Izquierda: Play/Pause + Estado/Ecualizador -->
             <div class="flex items-center gap-3 min-w-0">
                 <button id="barPlayBtn" onclick="togglePlay()" aria-label="Reproducir o Pausar" class="w-11 h-11 shrink-0 rounded-full bg-white text-pink-600 hover:scale-105 active:scale-95 transition-transform flex items-center justify-center shadow-lg">
                     <i id="barPlayIcon" class="fa-solid fa-play text-lg ml-0.5"></i>
@@ -339,9 +338,9 @@
 
                 <div class="min-w-0 flex flex-col">
                     <div class="flex items-center flex-wrap gap-2">
-                        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-bold uppercase tracking-wider shrink-0">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold uppercase tracking-wider shrink-0">
                             <span id="liveDot" class="w-1.5 h-1.5 rounded-full bg-red-300"></span>
-                            <span id="liveBadgeText">Listo</span>
+                            <span id="liveBadgeText">Pausado</span>
                         </span>
                         <div id="eqContainer" class="hidden sm:flex items-end gap-0.5 h-3.5 paused">
                             <div class="eq-bar bg-yellow-300"></div>
@@ -363,19 +362,18 @@
                 </div>
             </div>
 
-            <!-- Derecha: Control de Volumen / Silencio -->
-            <div class="flex items-center gap-2 shrink-0">
-                <button id="muteBtn" onclick="toggleMute()" aria-label="Silenciar" class="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition-colors">
+            <!-- Derecha: Control de volumen / silencio -->
+            <div class="flex items-center gap-2.5 shrink-0">
+                <button id="muteBtn" onclick="toggleMute()" aria-label="Silenciar o activar volumen" class="w-9 h-9 rounded-full hover:bg-white/15 flex items-center justify-center transition-colors">
                     <i id="volumeIcon" class="fa-solid fa-volume-high text-base"></i>
                 </button>
-                <input id="volumeSlider" type="range" min="0" max="1" step="0.01" value="0.85" oninput="setVolume(this.value)" class="w-20 sm:w-28" aria-label="Control de volumen">
+                <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.85" oninput="setVolume(this.value)" aria-label="Volumen" class="w-20 sm:w-28">
             </div>
         </div>
     </div>
 
-    <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
     <script>
-        // ---------- 1. REPRODUCTOR DE STREAMING ----------
+        // ---------- 1. REPRODUCTOR DE STREAMING CON PRECARGA SILENCIOSA ----------
         const audio = document.getElementById('radioStream');
         const barPlayIcon = document.getElementById('barPlayIcon');
         const heroPlayIcon = document.getElementById('heroPlayIcon');
@@ -387,13 +385,26 @@
         const playerStatusText = document.getElementById('playerStatusText');
         const retryBtn = document.getElementById('retryBtn');
         const directStreamLink = document.getElementById('directStreamLink');
-        const volumeIcon = document.getElementById('volumeIcon');
         const volumeSlider = document.getElementById('volumeSlider');
+        const volumeIcon = document.getElementById('volumeIcon');
 
-        let isPlaying = false;
+        let isUserPlaying = false;
         let hasError = false;
         let lastVolume = 0.85;
         audio.volume = lastVolume;
+        audio.muted = true;
+
+        function warmUpStream() {
+            if (!audio.paused || hasError) return;
+            try {
+                const playPromise = audio.play();
+                if (playPromise && typeof playPromise.catch === 'function') {
+                    playPromise.catch(() => {});
+                }
+            } catch (e) {
+                console.warn('Precarga en espera de interacción:', e);
+            }
+        }
 
         function setPlayerUI(state) {
             retryBtn.classList.add('hidden');
@@ -409,7 +420,6 @@
                 liveBadgeText.textContent = 'Conectando...';
                 playerStatusText.textContent = 'Radio Impacto Musical';
             } else if (state === 'playing') {
-                isPlaying = true;
                 hasError = false;
                 barPlayIcon.className = 'fa-solid fa-pause text-lg';
                 heroPlayIcon.className = 'fa-solid fa-pause text-lg';
@@ -418,9 +428,9 @@
                 eqContainer.classList.remove('paused');
                 liveDot.className = 'w-1.5 h-1.5 rounded-full bg-green-300 animate-ping';
                 liveBadgeText.textContent = 'En Vivo';
-                playerStatusText.textContent = 'Radio Impacto Musical — En Vivo';
+                playerStatusText.textContent = 'Radio Impacto Musical';
             } else if (state === 'error') {
-                isPlaying = false;
+                isUserPlaying = false;
                 hasError = true;
                 barPlayIcon.className = 'fa-solid fa-play text-lg ml-0.5';
                 heroPlayIcon.className = 'fa-solid fa-play text-lg';
@@ -428,12 +438,11 @@
                 navBtnText.textContent = 'Escuchar Vivo';
                 eqContainer.classList.add('paused');
                 liveDot.className = 'w-1.5 h-1.5 rounded-full bg-red-300';
-                liveBadgeText.textContent = 'Error';
-                playerStatusText.textContent = 'No se pudo conectar al audio';
+                liveBadgeText.textContent = 'Sin conexión';
+                playerStatusText.textContent = 'Radio Impacto Musical';
                 retryBtn.classList.remove('hidden');
                 directStreamLink.classList.remove('hidden');
             } else {
-                isPlaying = false;
                 barPlayIcon.className = 'fa-solid fa-play text-lg ml-0.5';
                 heroPlayIcon.className = 'fa-solid fa-play text-lg';
                 heroPlayText.textContent = 'Reproducir Radio';
@@ -446,48 +455,72 @@
         }
 
         function togglePlay() {
-            if (audio.paused) {
-                // Solo mostrar "Conectando..." si el audio aún no tiene datos listos (readyState < 3)
-                if (audio.readyState < 3 || hasError) {
-                    setPlayerUI('connecting');
+            if (!isUserPlaying) {
+                isUserPlaying = true;
+                audio.muted = false;
+                const currentVol = parseFloat(volumeSlider.value);
+                audio.volume = currentVol > 0 ? currentVol : lastVolume;
+
+                if (!audio.paused && audio.readyState >= 2 && !hasError) {
+                    setPlayerUI('playing');
+                    return;
                 }
-                // Solo llamar a audio.load() si hubo un error previo
+
+                setPlayerUI('connecting');
                 if (hasError) {
                     hasError = false;
                     audio.load();
                 }
-                // Llamada directa a audio.play() al instante dentro del evento click
-                const playPromise = audio.play();
-                if (playPromise !== undefined) {
-                    playPromise.catch(err => {
-                        console.error('Error al reproducir:', err);
-                        setPlayerUI('error');
-                    });
+
+                try {
+                    const playPromise = audio.play();
+                    if (playPromise && typeof playPromise.then === 'function') {
+                        playPromise.then(() => {
+                            if (isUserPlaying) setPlayerUI('playing');
+                        }).catch(() => {
+                            setPlayerUI('error');
+                        });
+                    }
+                } catch (e) {
+                    setPlayerUI('error');
                 }
             } else {
-                audio.pause();
+                isUserPlaying = false;
+                audio.muted = true;
                 setPlayerUI('paused');
             }
         }
 
         function retryStream() {
             hasError = false;
+            isUserPlaying = true;
+            audio.muted = false;
             setPlayerUI('connecting');
             audio.load();
-            const playPromise = audio.play();
-            if (playPromise !== undefined) {
-                playPromise.catch(err => {
-                    console.error('Error al reintentar:', err);
-                    setPlayerUI('error');
-                });
+
+            try {
+                const playPromise = audio.play();
+                if (playPromise && typeof playPromise.then === 'function') {
+                    playPromise.then(() => {
+                        if (isUserPlaying) setPlayerUI('playing');
+                    }).catch(() => {
+                        setPlayerUI('error');
+                    });
+                }
+            } catch (e) {
+                setPlayerUI('error');
             }
         }
 
-        audio.addEventListener('playing', () => setPlayerUI('playing'));
-        audio.addEventListener('waiting', () => {
-            if (!audio.paused && audio.readyState < 3) setPlayerUI('connecting');
+        audio.addEventListener('playing', () => {
+            if (isUserPlaying) setPlayerUI('playing');
         });
-        audio.addEventListener('error', () => setPlayerUI('error'));
+        audio.addEventListener('waiting', () => {
+            if (isUserPlaying && audio.readyState < 3) setPlayerUI('connecting');
+        });
+        audio.addEventListener('error', () => {
+            if (isUserPlaying) setPlayerUI('error');
+        });
 
         function setVolume(val) {
             audio.volume = parseFloat(val);
@@ -530,13 +563,13 @@
                 id: 1,
                 category: 'Chile',
                 badgeColor: 'bg-pink-100 text-pink-700',
-                date: '23 Dic 2026',
-                title: 'Gran cierre de temporada de festivales de verano en Chile con artistas nacionales',
+                date: 'Temporada de verano',
+                title: 'Gran cierre de temporada de festivales musicales en Chile con artistas nacionales',
                 summary: 'Las principales ciudades del país se preparan para recibir conciertos al aire libre con lo mejor del pop, rock y cumbia chilena.',
                 image: 'https://placehold.co/600x360/ec4899/ffffff?text=Festivales+en+Chile',
                 content: [
-                    'Este verano promete ser uno de los más vibrantes para la música en vivo en todo el país. Desde Arica hasta Punta Arenas, diversas municipalidades y productoras han confirmado carteleras cargadas de talento nacional.',
-                    'Bandas de rock clásico, exponentes de la nueva cumbia y voces femeninas del pop actual compartirán escenario durante enero y febrero en eventos masivos y gratuitos.',
+                    'Este verano promete ser uno de los más vibrantes para la música en vivo en todo el país. Desde el norte grande hasta la Patagonia, diversas municipalidades y productoras han confirmado carteleras cargadas de talento nacional.',
+                    'Bandas de rock clásico, exponentes de la nueva cumbia y voces femeninas del pop actual compartirán escenario en eventos masivos y gratuitos.',
                     'Desde Radio Impacto Musical estaremos cubriendo cada detalle con entrevistas exclusivas y concursos para nuestros auditores.'
                 ]
             },
@@ -544,23 +577,23 @@
                 id: 2,
                 category: 'Internacional',
                 badgeColor: 'bg-purple-100 text-purple-700',
-                date: '22 Dic 2026',
+                date: 'Ranking global',
                 title: 'Los álbumes latinos más escuchados que marcaron el año en plataformas digitales',
-                summary: 'La música en español rompe nuevos récords de reproducción global gracias a fusiones tropicales, pop urbano y baladas renovadas.',
+                summary: 'La música en español suma nuevos seguidores gracias a fusiones tropicales, pop urbano y baladas renovadas.',
                 image: 'https://placehold.co/600x360/8b5cf6/ffffff?text=Exitos+Latinos',
                 content: [
-                    'El cierre de 2026 confirma el liderazgo indiscutido de los ritmos latinos en los rankings mundiales. Las colaboraciones inesperadas entre artistas consagrados y nuevos talentos dominaron las listas.',
-                    'La nostalgia de los años 90 y 2000 también jugó un papel clave, con múltiples reediciones y remixes que conquistaron tanto a los fanáticos de siempre como a las nuevas generaciones.',
-                    'Recuerda que los mejores hits del año rotan todos los días en nuestra programación en vivo.'
+                    'El cierre de temporada confirma el liderazgo indiscutido de los ritmos latinos en los rankings mundiales. Las colaboraciones entre artistas consagrados y nuevos talentos dominaron las listas.',
+                    'La nostalgia de décadas pasadas también jugó un papel clave, con múltiples reediciones y remixes que conquistaron tanto a los fanáticos de siempre como a las nuevas generaciones.',
+                    'Recuerda que los mejores hits rotan todos los días en nuestra programación en vivo.'
                 ]
             },
             {
                 id: 3,
                 category: 'Chile',
                 badgeColor: 'bg-orange-100 text-orange-700',
-                date: '21 Dic 2026',
-                title: 'Talento regional: nuevas bandas del sur y centro de Chile estrenan sus videoclips',
-                summary: 'Agrupaciones emergentes de Rancagua, Concepción y Temuco sorprenden con producciones audiovisuales de altísima calidad.',
+                date: 'Escena regional',
+                title: 'Talento regional: nuevas bandas del centro y sur de Chile estrenan sus videoclips',
+                summary: 'Agrupaciones emergentes de Rancagua, Concepción y Temuco sorprenden con producciones audiovisuales de gran nivel.',
                 image: 'https://placehold.co/600x360/f97316/ffffff?text=Talento+Regional',
                 content: [
                     'La escena independiente chilena vive un gran momento gracias a la autogestión y el uso de plataformas digitales que permiten llevar la música regional a todo el mundo.',
@@ -572,13 +605,13 @@
                 id: 4,
                 category: 'Internacional',
                 badgeColor: 'bg-cyan-100 text-cyan-700',
-                date: '20 Dic 2026',
+                date: 'Próximas giras',
                 title: 'Giras mundiales confirmadas para Sudamérica durante el próximo semestre',
                 summary: 'Importantes bandas de rock anglo y leyendas del pop anunciaron fechas que incluyen paradas obligatorias en Santiago.',
                 image: 'https://placehold.co/600x360/06b6d4/ffffff?text=Giras+Mundiales',
                 content: [
-                    'Los fanáticos de la música en vivo ya comienzan a tachar los días en el calendario. Diversos estadios y recintos cerrados recibirán a estrellas internacionales a partir de marzo.',
-                    'Se espera que la preventa de entradas comience en las próximas semanas con alta demanda por parte del público chileno, conocido mundialmente por su energía en cada recital.',
+                    'Los fanáticos de la música en vivo ya comienzan a marcar los días en el calendario. Diversos estadios y recintos cerrados recibirán a estrellas internacionales en los próximos meses.',
+                    'Se espera que la venta de entradas tenga alta demanda por parte del público chileno, conocido mundialmente por su energía en cada recital.',
                     'Mantente atento a nuestra señal para enterarte de todas las fechas confirmadas.'
                 ]
             },
@@ -586,22 +619,22 @@
                 id: 5,
                 category: 'Chile',
                 badgeColor: 'bg-emerald-100 text-emerald-700',
-                date: '19 Dic 2026',
+                date: 'Colección',
                 title: 'Clásicos de la música chilena vuelven en ediciones especiales de vinilo',
                 summary: 'Coleccionistas y amantes del sonido análogo celebran el relanzamiento de discos históricos remasterizados.',
                 image: 'https://placehold.co/600x360/10b981/ffffff?text=Vinilos+Chilenos',
                 content: [
-                    'El formato vinilo sigue sumando adeptos en Chile. Sellos discográficos locales anunciaron la reedición de obras maestras de los años 70, 80 y 90 con portadas desplegables y fotos inéditas.',
-                    'La remasterización fue realizada a partir de las cintas originales, ofreciendo una calidez y profundidad sonora que encanta tanto a veteranos como a jóvenes melómanos.'
+                    'El formato vinilo sigue sumando adeptos en Chile. Sellos discográficos locales anunciaron la reedición de obras maestras con portadas desplegables y fotografías inéditas.',
+                    'La remasterización ofrece una calidez y profundidad sonora que encanta tanto a veteranos como a jóvenes melómanos.'
                 ]
             },
             {
                 id: 6,
                 category: 'Internacional',
                 badgeColor: 'bg-rose-100 text-rose-700',
-                date: '18 Dic 2026',
-                title: 'Especial de fin de año: las 50 canciones más bailadas en las fiestas',
-                summary: 'Prepara tu lista para Navidad y Año Nuevo con la selección definitiva de éxitos alegres y bailables.',
+                date: 'Especial festivo',
+                title: 'Especial de fin de año: las canciones más bailadas para celebrar en familia',
+                summary: 'Prepara tu lista para las fiestas con la selección definitiva de éxitos alegres y bailables.',
                 image: 'https://placehold.co/600x360/f43f5e/ffffff?text=Especial+Fiestas',
                 content: [
                     'Se acerca el cierre de año y la música es el ingrediente principal en cada celebración. Desde cumbias infaltables hasta hits pop y disco de todos los tiempos.',
@@ -676,34 +709,34 @@
 
         // ---------- 3. EL TIEMPO EN CHILE ----------
         const weatherData = [
-            { city: 'Arica', temp: 24, min: 19, max: 26, status: 'Soleado', icon: 'fa-sun', gradient: 'from-amber-400 to-orange-500' },
-            { city: 'La Serena', temp: 20, min: 14, max: 22, status: 'Nublado parcial', icon: 'fa-cloud-sun', gradient: 'from-sky-400 to-cyan-500' },
-            { city: 'Valparaíso', temp: 19, min: 13, max: 21, status: 'Brisa costera', icon: 'fa-wind', gradient: 'from-blue-400 to-cyan-600' },
-            { city: 'Santiago', temp: 29, min: 14, max: 32, status: 'Despejado', icon: 'fa-sun', gradient: 'from-orange-400 to-rose-500' },
-            { city: 'Rancagua', temp: 28, min: 13, max: 31, status: 'Soleado y cálido', icon: 'fa-sun', gradient: 'from-amber-500 to-pink-500' },
-            { city: 'Concepción', temp: 18, min: 11, max: 21, status: 'Parcialmente nublado', icon: 'fa-cloud-sun', gradient: 'from-teal-400 to-blue-500' },
-            { city: 'Temuco', temp: 17, min: 9, max: 20, status: 'Nubes dispersas', icon: 'fa-cloud', gradient: 'from-indigo-400 to-sky-500' },
-            { city: 'Puerto Montt', temp: 14, min: 8, max: 16, status: 'Chubascos leves', icon: 'fa-cloud-rain', gradient: 'from-blue-500 to-indigo-600' },
-            { city: 'Punta Arenas', temp: 10, min: 5, max: 12, status: 'Ventoso y fresco', icon: 'fa-cloud-sun-rain', gradient: 'from-slate-500 to-cyan-700' }
+            { city: 'Arica', temp: '24°', min: '19°', max: '26°', status: 'Soleado', icon: 'fa-sun', gradient: 'from-amber-400 to-orange-500' },
+            { city: 'La Serena', temp: '20°', min: '14°', max: '22°', status: 'Nublado parcial', icon: 'fa-cloud-sun', gradient: 'from-sky-400 to-cyan-500' },
+            { city: 'Valparaíso', temp: '19°', min: '13°', max: '21°', status: 'Brisa costera', icon: 'fa-wind', gradient: 'from-blue-400 to-cyan-600' },
+            { city: 'Santiago', temp: '29°', min: '14°', max: '32°', status: 'Despejado', icon: 'fa-sun', gradient: 'from-orange-400 to-rose-500' },
+            { city: 'Rancagua', temp: '28°', min: '13°', max: '31°', status: 'Soleado y cálido', icon: 'fa-sun', gradient: 'from-amber-500 to-pink-500' },
+            { city: 'Concepción', temp: '18°', min: '11°', max: '21°', status: 'Parcialmente nublado', icon: 'fa-cloud-sun', gradient: 'from-teal-400 to-blue-500' },
+            { city: 'Temuco', temp: '17°', min: '9°', max: '20°', status: 'Nubes dispersas', icon: 'fa-cloud', gradient: 'from-indigo-400 to-sky-500' },
+            { city: 'Puerto Montt', temp: '14°', min: '8°', max: '16°', status: 'Chubascos leves', icon: 'fa-cloud-rain', gradient: 'from-blue-500 to-indigo-600' },
+            { city: 'Punta Arenas', temp: '10°', min: '5°', max: '12°', status: 'Ventoso y fresco', icon: 'fa-cloud-sun-rain', gradient: 'from-slate-500 to-cyan-700' }
         ];
 
         function renderWeather() {
             const grid = document.getElementById('weatherGrid');
             grid.innerHTML = weatherData.map(w => `
-                <div class="bg-gradient-to-br ${w.gradient} rounded-2xl p-4 sm:p-5 text-white shadow-md hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between">
+                <div class="bg-gradient-to-br ${w.gradient} rounded-2xl p-5 text-white shadow-md hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between">
                     <div class="flex items-start justify-between gap-2">
                         <div>
-                            <h3 class="font-display font-bold text-base sm:text-lg leading-tight">${w.city}</h3>
-                            <p class="text-white/85 text-xs sm:text-sm font-medium mt-0.5">${w.status}</p>
+                            <h3 class="font-display font-bold text-lg leading-tight">${w.city}</h3>
+                            <p class="text-white/90 text-sm font-medium mt-0.5">${w.status}</p>
                         </div>
                         <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-xl shrink-0">
                             <i class="fa-solid ${w.icon}"></i>
                         </div>
                     </div>
                     <div class="flex items-end justify-between mt-4 pt-3 border-t border-white/20">
-                        <span class="font-display font-extrabold text-3xl sm:text-4xl leading-none">${w.temp}°</span>
-                        <span class="text-xs font-semibold bg-white/20 px-2.5 py-1 rounded-full">
-                            Mín ${w.min}° / Máx ${w.max}°
+                        <span class="font-display font-extrabold text-3xl leading-none">${w.temp}</span>
+                        <span class="text-xs font-semibold bg-white/20 px-3 py-1 rounded-full">
+                            Mínima ${w.min} · Máxima ${w.max}
                         </span>
                     </div>
                 </div>
@@ -712,18 +745,18 @@
 
         // ---------- 4. HORÓSCOPO DIARIO ----------
         const zodiacData = [
-            { id: 'aries', name: 'Aries', symbol: '♈', date: '21 mar - 19 abr', number: 7, color: 'Rojo Coral', love: 'Excelente jornada para expresar tus sentimientos con sinceridad. Una conversación espontánea acercará corazones.', work: 'Tu iniciativa destacará en una reunión o proyecto importante. Confía en tus ideas innovadoras.', luck: 'La energía astral te impulsa a tomar esa decisión pendiente. ¡Atrévete!' },
-            { id: 'tauro', name: 'Tauro', symbol: '♉', date: '20 abr - 20 may', number: 4, color: 'Verde Esmeralda', love: 'Busca momentos de calma y disfrute en pareja o con tus seres queridos. La estabilidad será tu mayor alegría.', work: 'Paso firme y constante: hoy verás frutos de un esfuerzo que vienes construyendo hace semanas.', luck: 'Mantente abierto a pequeños regalos inesperados o buenas noticias económicas.' },
-            { id: 'geminis', name: 'Géminis', symbol: '♊', date: '21 may - 20 jun', number: 5, color: 'Amarillo Sol', love: 'Tu carisma estará por las nubes. Ideal para conocer personas nuevas o reavivar la chispa con humor.', work: 'Día muy favorable para acuerdos, entrevistas y trabajo en equipo. Tu comunicación fluye sin trabas.', luck: 'Un mensaje o llamada te traerá la respuesta que estabas esperando.' },
-            { id: 'cancer', name: 'Cáncer', symbol: '♋', date: '21 jun - 22 jul', number: 2, color: 'Blanco Perla', love: 'Escucha tu intuición. Un gesto tierno valdrá más que mil palabras para fortalecer tus vínculos.', work: 'Organiza tus prioridades antes de avanzar. Tu empatía ayudará a resolver un malentendido.', luck: 'Conecta con la música y tu espacio personal para recargar energías positivas.' },
-            { id: 'leo', name: 'Leo', symbol: '♌', date: '23 jul - 22 ago', number: 1, color: 'Dorado', love: 'Brillas con luz propia y atraes miradas. Disfruta de la compañía y celebra los pequeños logros juntos.', work: 'Tu liderazgo natural será reconocido. Buen momento para proponer metas ambiciosas.', luck: 'La suerte acompaña tus proyectos creativos y todo lo que hagas con pasión.' },
-            { id: 'virgo', name: 'Virgo', symbol: '♍', date: '23 ago - 22 sep', number: 6, color: 'Azul Marino', love: 'Deja de lado la autoexigencia y disfruta el presente. La sencillez traerá momentos inolvidables.', work: 'Tu atención al detalle evitará errores y te hará ganar la confianza de quienes te rodean.', luck: 'El orden en tu entorno atraerá claridad mental y nuevas oportunidades.' },
-            { id: 'libra', name: 'Libra', symbol: '♎', date: '23 sep - 22 oct', number: 9, color: 'Rosa Pastel', love: 'Armonía total en el plano afectivo. Buen día para planes románticos o salidas con amigos.', work: 'Tu capacidad de diálogo será clave para cerrar tratos justos y equilibrados.', luck: 'Sigue tu instinto estético; te cruzarás con inspiración en los lugares más simples.' },
-            { id: 'escorpio', name: 'Escorpio', symbol: '♏', date: '23 oct - 21 nov', number: 8, color: 'Burdeos', love: 'Emociones intensas y verdaderas. Es momento de dejar atrás el pasado y abrirte a nuevas experiencias.', work: 'Tu determinación te permitirá superar cualquier obstáculo con rapidez y astucia.', luck: 'Una corazonada acertada te dará ventaja en un asunto personal.' },
-            { id: 'sagitario', name: 'Sagitario', symbol: '♐', date: '22 nov - 21 dic', number: 3, color: 'Púrpura', love: 'Aventura y risas aseguradas. Comparte tus sueños sin miedo con quien te hace feliz.', work: 'Excelente jornada para aprender algo nuevo, planificar viajes o expandir tus contactos.', luck: 'Tu optimismo contagioso atraerá coincidencias muy favorables.' },
-            { id: 'capricornio', name: 'Capricornio', symbol: '♑', date: '22 dic - 19 ene', number: 10, color: 'Gris Plata', love: 'Demuestra tu afecto con hechos concretos. Alguien cercano valora profundamente tu lealtad.', work: 'Disciplina y enfoque te acercan a una meta importante. Sigue así sin apresurarte.', luck: 'Buen día para planificar tus finanzas y proyectar el próximo año.' },
-            { id: 'acuario', name: 'Acuario', symbol: '♒', date: '20 ene - 18 feb', number: 11, color: 'Turquesa', love: 'Valora tu independencia y la de los demás. La amistad será la base de grandes alegrías hoy.', work: 'Tus ideas originales sorprenderán gratamente. No temas proponer soluciones distintas.', luck: 'Un encuentro casual puede abrirte la puerta a una nueva oportunidad.' },
-            { id: 'piscis', name: 'Piscis', symbol: '♓', date: '19 feb - 20 mar', number: 12, color: 'Lavanda', love: 'Sensibilidad a flor de piel. Dedica tiempo a escuchar y dejarte querer sin reservas.', work: 'Tu creatividad estará en su punto máximo. Ideal para tareas artísticas o de servicio.', luck: 'La calma y la buena música serán tus mejores amuletos de hoy.' }
+            { id: 'aries', name: 'Aries', symbol: '♈', date: 'Elemento Fuego', number: 'Siete', color: 'Rojo Coral', love: 'Excelente jornada para expresar tus sentimientos con sinceridad. Una conversación espontánea acercará corazones.', work: 'Tu iniciativa destacará en una reunión o proyecto importante. Confía en tus ideas innovadoras.', luck: 'La energía astral te impulsa a tomar esa decisión pendiente. ¡Atrévete!' },
+            { id: 'tauro', name: 'Tauro', symbol: '♉', date: 'Elemento Tierra', number: 'Cuatro', color: 'Verde Esmeralda', love: 'Busca momentos de calma y disfrute en pareja o con tus seres queridos. La estabilidad será tu mayor alegría.', work: 'Paso firme y constante: hoy verás frutos de un esfuerzo que vienes construyendo hace semanas.', luck: 'Mantente abierto a pequeños regalos inesperados o buenas noticias económicas.' },
+            { id: 'geminis', name: 'Géminis', symbol: '♊', date: 'Elemento Aire', number: 'Cinco', color: 'Amarillo Sol', love: 'Tu carisma estará por las nubes. Ideal para conocer personas nuevas o reavivar la chispa con humor.', work: 'Día muy favorable para acuerdos, entrevistas y trabajo en equipo. Tu comunicación fluye sin trabas.', luck: 'Un mensaje o llamada te traerá la respuesta que estabas esperando.' },
+            { id: 'cancer', name: 'Cáncer', symbol: '♋', date: 'Elemento Agua', number: 'Dos', color: 'Blanco Perla', love: 'Escucha tu intuición. Un gesto tierno valdrá más que mil palabras para fortalecer tus vínculos.', work: 'Organiza tus prioridades antes de avanzar. Tu empatía ayudará a resolver un malentendido.', luck: 'Conecta con la música y tu espacio personal para recargar energías positivas.' },
+            { id: 'leo', name: 'Leo', symbol: '♌', date: 'Elemento Fuego', number: 'Uno', color: 'Dorado', love: 'Brillas con luz propia y atraes miradas. Disfruta de la compañía y celebra los pequeños logros juntos.', work: 'Tu liderazgo natural será reconocido. Buen momento para proponer metas ambiciosas.', luck: 'La suerte acompaña tus proyectos creativos y todo lo que hagas con pasión.' },
+            { id: 'virgo', name: 'Virgo', symbol: '♍', date: 'Elemento Tierra', number: 'Seis', color: 'Azul Marino', love: 'Deja de lado la autoexigencia y disfruta el presente. La sencillez traerá momentos inolvidables.', work: 'Tu atención al detalle evitará errores y te hará ganar la confianza de quienes te rodean.', luck: 'El orden en tu entorno atraerá claridad mental y nuevas oportunidades.' },
+            { id: 'libra', name: 'Libra', symbol: '♎', date: 'Elemento Aire', number: 'Nueve', color: 'Rosa Pastel', love: 'Armonía total en el plano afectivo. Buen día para planes románticos o salidas con amigos.', work: 'Tu capacidad de diálogo será clave para cerrar tratos justos y equilibrados.', luck: 'Sigue tu instinto estético; te cruzarás con inspiración en los lugares más simples.' },
+            { id: 'escorpio', name: 'Escorpio', symbol: '♏', date: 'Elemento Agua', number: 'Ocho', color: 'Burdeos', love: 'Emociones intensas y verdaderas. Es momento de dejar atrás el pasado y abrirte a nuevas experiencias.', work: 'Tu determinación te permitirá superar cualquier obstáculo con rapidez y astucia.', luck: 'Una corazonada acertada te dará ventaja en un asunto personal.' },
+            { id: 'sagitario', name: 'Sagitario', symbol: '♐', date: 'Elemento Fuego', number: 'Tres', color: 'Púrpura', love: 'Aventura y risas aseguradas. Comparte tus sueños sin miedo con quien te hace feliz.', work: 'Excelente jornada para aprender algo nuevo, planificar viajes o expandir tus contactos.', luck: 'Tu optimismo contagioso atraerá coincidencias muy favorables.' },
+            { id: 'capricornio', name: 'Capricornio', symbol: '♑', date: 'Elemento Tierra', number: 'Diez', color: 'Gris Plata', love: 'Demuestra tu afecto con hechos concretos. Alguien cercano valora profundamente tu lealtad.', work: 'Disciplina y enfoque te acercan a una meta importante. Sigue así sin apresurarte.', luck: 'Buen día para planificar tus finanzas y proyectar el próximo año.' },
+            { id: 'acuario', name: 'Acuario', symbol: '♒', date: 'Elemento Aire', number: 'Once', color: 'Turquesa', love: 'Valora tu independencia y la de los demás. La amistad será la base de grandes alegrías hoy.', work: 'Tus ideas originales sorprenderán gratamente. No temas proponer soluciones distintas.', luck: 'Un encuentro casual puede abrirte la puerta a una nueva oportunidad.' },
+            { id: 'piscis', name: 'Piscis', symbol: '♓', date: 'Elemento Agua', number: 'Doce', color: 'Lavanda', love: 'Sensibilidad a flor de piel. Dedica tiempo a escuchar y dejarte querer sin reservas.', work: 'Tu creatividad estará en su punto máximo. Ideal para tareas artísticas o de servicio.', luck: 'La calma y la buena música serán tus mejores amuletos de hoy.' }
         ];
 
         function renderZodiacButtons(activeId = 'aries') {
@@ -732,8 +765,8 @@
                 const isActive = z.id === activeId;
                 return `
                     <button onclick="selectSign('${z.id}')" class="p-3 rounded-2xl border transition-all flex flex-col items-center gap-1 ${
-                        isActive 
-                        ? 'bg-gradient-to-tr from-purple-600 to-pink-500 text-white border-transparent shadow-lg scale-105' 
+                        isActive
+                        ? 'bg-gradient-to-tr from-purple-600 to-pink-500 text-white border-transparent shadow-lg scale-105'
                         : 'bg-white text-slate-700 border-slate-200 hover:border-purple-300 hover:bg-purple-50'
                     }">
                         <span class="text-2xl leading-none">${z.symbol}</span>
@@ -762,6 +795,15 @@
             renderNews('todas');
             renderWeather();
             selectSign('aries');
+            warmUpStream();
+        });
+
+        ['click', 'touchstart', 'pointerdown'].forEach(evt => {
+            document.addEventListener(evt, () => {
+                if (!isUserPlaying && audio.paused && !hasError) {
+                    warmUpStream();
+                }
+            }, { once: true, passive: true });
         });
     </script>
 </body>
